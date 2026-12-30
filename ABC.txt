@@ -1,0 +1,272 @@
+ALLOW environment:roles:viewer;
+ALLOW environment:roles:replay-sessions-with-masking;
+ALLOW environment:roles:replay-sessions-without-masking;
+ALLOW environment:roles:logviewer;
+
+ALLOW storage:buckets:read;
+ALLOW storage:user.events:read;
+ALLOW storage:system:read;
+ALLOW storage:events:read;
+ALLOW storage:logs:read;
+ALLOW storage:metrics:read;
+ALLOW storage:entities:read;
+ALLOW storage:bizevents:read;
+ALLOW storage:spans:read;
+ALLOW storage:filter-segments:read;
+ALLOW storage:smartscape:read;
+ALLOW storage:files:read;
+
+ALLOW app-engine:apps:run;
+ALLOW app-engine:functions:run;
+ALLOW app-engine:edge-connects:read;
+
+ALLOW automation:workflows:read;
+ALLOW automation:rules:read;
+ALLOW automation:calendars:read;
+
+ALLOW hub:catalog:read;
+
+ALLOW document:documents:read;
+ALLOW document:environment-shares:read;
+ALLOW document:direct-shares:read;
+ALLOW document:trash.documents:read;
+
+ALLOW davis:analyzers:read;
+
+ALLOW state:app-states:read;
+ALLOW state:user-app-states:read;
+
+ALLOW app-settings:objects:read;
+
+ALLOW settings:objects:read;
+ALLOW settings:schemas:read;
+
+
+write:
+ALLOW environment:roles:viewer;
+ALLOW environment:roles:replay-sessions-with-masking;
+ALLOW environment:roles:replay-sessions-without-masking;
+ALLOW environment:roles:logviewer;
+ALLOW environment:roles:manage-settings;
+ALLOW environment:roles:configure-request-capture-data;
+ALLOW environment:roles:view-sensitive-request-data;
+
+ALLOW storage:buckets:read;
+ALLOW storage:user.events:read;
+ALLOW storage:bucket-definitions:write;
+ALLOW storage:bucket-definitions:read;
+ALLOW storage:bucket-definitions:truncate;
+
+ALLOW storage:system:read,
+      storage:events:read,
+      storage:logs:read,
+      storage:metrics:read,
+      storage:entities:read,
+      storage:bizevents:read,
+      storage:spans:read;
+
+ALLOW storage:filter-segments:read,
+      storage:filter-segments:write,
+      storage:filter-segments:share,
+      storage:filter-segments:admin;
+
+ALLOW storage:smartscape:read;
+
+ALLOW app-engine:apps:run,
+      app-engine:functions:run,
+      app-engine:edge-connects:read;
+
+ALLOW app-engine:apps:install,
+      app-engine:apps:delete
+WHERE shared:app-id startsWith "my";
+
+ALLOW automation:workflows:read,
+      automation:workflows:write,
+      automation:workflows:run,
+      automation:workflows:admin,
+      automation:rules:read,
+      automation:rules:write,
+      automation:calendars:read,
+      automation:calendars:write;
+
+ALLOW hub:catalog:read;
+
+ALLOW document:documents:read,
+      document:documents:write,
+      document:documents:delete,
+      document:environment-shares:read,
+      document:environment-shares:write,
+      document:environment-shares:claim,
+      document:environment-shares:delete,
+      document:direct-shares:read,
+      document:direct-shares:write,
+      document:direct-shares:delete,
+      document:trash.documents:read,
+      document:trash.documents:restore,
+      document:trash.documents:delete;
+
+ALLOW davis:analyzers:read,
+      davis:analyzers:execute;
+
+ALLOW state:app-states:read,
+      state:app-states:write,
+      state:app-states:delete,
+      state:user-app-states:read,
+      state:user-app-states:write,
+      state:user-app-states:delete;
+
+ALLOW state-management:user-app-states:delete;
+
+ALLOW app-settings:objects:read;
+
+ALLOW email:emails:send;
+
+ALLOW settings:objects:read,
+      settings:schemas:read;
+
+ALLOW settings:objects:write
+WHERE settings:schemaId IN (
+  "builtin:monitoring.slo",
+  "builtin:anomaly-detection.metric-events",
+  "builtin:alerting.profile",
+  "builtin:problem.notifications",
+  "builtin:davis.anomaly-detectors",
+  "builtin:anomaly.detection.alerts-category-update",
+  "app:dynatrace.servicenow:connection"
+);
+
+ALLOW slo:slos:read,
+      slo:objective-templates:read,
+      slo:slos:write;
+
+ALLOW openpipeline:events.davis:ingest,
+      openpipeline:logs:ingest,
+      openpipeline:metrics:ingest,
+      openpipeline:traces:ingest;
+	  
+
+Admins:
+ALLOW environment:roles:viewer;
+ALLOW environment:roles:replay-sessions-with-masking;
+ALLOW environment:roles:replay-sessions-without-masking;
+ALLOW environment:roles:logviewer;
+ALLOW environment:roles:manage-settings;
+ALLOW environment:roles:configure-request-capture-data;
+ALLOW environment:roles:view-sensitive-request-data;
+ALLOW environment:roles:agent-install;
+ALLOW environment:roles:manage-security-problems;
+ALLOW environment:roles:view-security-problems;
+
+ALLOW storage:buckets:read;
+ALLOW storage:bucket-definitions:write;
+ALLOW storage:bucket-definitions:read;
+ALLOW storage:bucket-definitions:truncate;
+
+ALLOW storage:system:read,
+      storage:events:read,
+      storage:events:write,
+      storage:logs:read,
+      storage:logs:write,
+      storage:metrics:read,
+      storage:entities:read,
+      storage:bizevents:read,
+      storage:spans:read;
+
+ALLOW storage:filter-segments:write,
+      storage:filter-segments:read,
+      storage:filter-segments:share,
+      storage:filter-segments:delete;
+
+ALLOW storage:smartscape:read;
+
+ALLOW storage:files:delete,
+      storage:files:read,
+      storage:files:write;
+
+ALLOW app-engine:apps:run,
+      app-engine:functions:run,
+      app-engine:edge-connects:read,
+      app-engine:edge-connects:write,
+      app-engine:edge-connects:delete,
+      app-engine:apps:install,
+      app-engine:apps:delete;
+
+ALLOW app-engine:apps:install,
+      app-engine:apps:delete
+WHERE shared:app-id startsWith "my";
+
+ALLOW automation:workflows:read,
+      automation:workflows:write,
+      automation:workflows:run,
+      automation:workflows:admin,
+      automation:rules:read,
+      automation:rules:write,
+      automation:calendars:read,
+      automation:calendars:write;
+
+ALLOW hub:catalog:read;
+
+ALLOW document:documents:read,
+      document:documents:write,
+      document:documents:delete,
+      document:documents:admin,
+      document:environment-shares:read,
+      document:environment-shares:write,
+      document:environment-shares:claim,
+      document:environment-shares:delete,
+      document:direct-shares:read,
+      document:direct-shares:write,
+      document:direct-shares:delete,
+      document:trash.documents:read,
+      document:trash.documents:restore,
+      document:trash.documents:delete;
+
+ALLOW davis:analyzers:read,
+      davis:analyzers:execute;
+
+ALLOW state:app-states:read,
+      state:app-states:write,
+      state:app-states:delete,
+      state:user-app-states:read,
+      state:user-app-states:write,
+      state:user-app-states:delete;
+
+ALLOW state-management:app-states:delete,
+      state-management:user-app-states:delete,
+      state-management:user-app-states:delete-all;
+
+ALLOW app-settings:objects:read,
+      app-settings:objects:write;
+
+ALLOW email:emails:send;
+
+ALLOW settings:objects:read,
+      settings:objects:write,
+      settings:schemas:read;
+
+ALLOW settings:objects:read,
+      settings:objects:write,
+      settings:schemas:read
+WHERE settings:schemaId startsWith "app:";
+
+ALLOW oauth2:clients:manage
+WHERE oauth2:scopes="app-engine:edge-connects:connect";
+
+ALLOW openpipeline:configurations:read,
+      openpipeline:configurations:write;
+
+ALLOW openpipeline:events.davis:ingest,
+      openpipeline:logs:ingest,
+      openpipeline:metrics:ingest,
+      openpipeline:traces:ingest;
+
+ALLOW mcp-gateway:servers:invoke,
+      mcp-gateway:servers:read;
+
+ALLOW iam:service-users:use;
+
+ALLOW extensions:definitions:write,
+      extensions:definitions:read,
+      extensions:configurations:read,
+      extensions:configurations:write;
+	  
